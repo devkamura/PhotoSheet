@@ -25,3 +25,32 @@ body {
   font-family: var(--font-noto-sans), "Hiragino Kaku Gothic ProN", "Yu Gothic",
     "Meiryo", sans-serif;
 }
+
+/* 印刷時：A4プレビューのみを実寸（mm）で出力し、それ以外を非表示 */
+@media print {
+  * {
+    visibility: hidden;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible;
+    display: block;
+  }
+
+  #print-area {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}
