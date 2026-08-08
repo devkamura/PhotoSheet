@@ -423,6 +423,7 @@ function ImagePreviewModal({ image, onClose }: { image: ImageItem; onClose: () =
                 position: 'absolute',
                 top: `${-crop.top / cropHRatio}%`, left: `${-crop.left / cropWRatio}%`,
                 width: `${100 / cropWRatio}%`, height: `${100 / cropHRatio}%`,
+                maxWidth: 'none',
               }}
             />
           </div>
@@ -499,6 +500,7 @@ function ImageCard({ image, index, isExpanded, onToggleExpand, isDragging, isDra
               position: 'absolute',
               width: `${100 / cropWRatio}%`, height: `${100 / cropHRatio}%`,
               left: `${-image.crop.left / cropWRatio}%`, top: `${-image.crop.top / cropHRatio}%`,
+              maxWidth: 'none',
             }}
           />
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
