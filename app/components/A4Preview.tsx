@@ -116,6 +116,8 @@ function CroppedImagePreview({
           top: imgTop,
           width: imgFullW,
           height: imgFullH,
+          // TailwindのPreflight（img { max-width: 100% }）がクロップ拡大表示を阻害するため無効化
+          maxWidth: 'none',
         }}
         draggable={false}
       />
@@ -156,6 +158,7 @@ function CroppedImagePrint({ item, x, y }: { item: ImageItem; x: number; y: numb
           top: `${imgTopMm}mm`,
           width: `${imgFullWMm}mm`,
           height: `${imgFullHMm}mm`,
+          maxWidth: 'none',
         }}
       />
     </div>
